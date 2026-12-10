@@ -7912,6 +7912,7 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.ticker</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mtick</span>
 <span class="o">%</span><span class="k">matplotlib</span> inline
@@ -7953,7 +7954,7 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Load the dataset (CSV is in the same directory as this notebook)</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">'Database_No_show_appointments</span><span class="se">\\</span><span class="s1">noshowappointments-kagglev2-may-2016.csv'</span><span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s1">'Database_No_show_appointments/noshowappointments-kagglev2-may-2016.csv'</span><span class="p">))</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Shape: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> rows  x  </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> columns"</span><span class="p">)</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
@@ -8995,7 +8996,7 @@ Alcoholism      20.15   20.19
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Observations - RQ1:</strong></p>
-<p>Gender alone isn’t a strong predictor - no-shows are similar across genders (all around 20%). Younger adults (20s–40s) miss appointments most frequently (~23%), likely due to flexible schedules or competing priorities. Older adults and children (&lt;18) skip visits less often, while those aged 60+ attend more reliably. Participants in Bolsa Família face higher no-show rates (~24% vs. 20%) compared to others, possibly because of transportation hurdles, rigid work schedules, or caregiving demands for younger members. Patients with chronic conditions (e.g., diabetes, hypertension) miss fewer appointments (~17%), suggesting they prioritize them. Alcoholism correlates with slightly higher no-shows, but the reason is unclear.</p>
+<p>Gender alone isn’t a strong predictor: the no-show rate is 20.31% for female appointments and 19.96% for male appointments. The 18–39 age group is highest at 23.26%, followed by 0–17 at 21.90% (above the overall 20.19%), while 40–59 is 18.81% and 60+ is lowest at 15.31%. Scholarship is associated with a higher rate (23.74% vs. 19.80%); hypertension (17.30% vs. 20.90%) and diabetes (18.00% vs. 20.36%) are lower when present. Alcoholism shows effectively no difference (20.15% vs. 20.19%). Possible explanations such as flexible schedules, transportation barriers, or prioritizing chronic-care visits are hypotheses; this analysis does not test them.</p>
 </div>
 </div>
 </div>
@@ -9137,7 +9138,7 @@ Name: no_show, dtype: float64</pre>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Observations - RQ2:</strong></p>
-<p>Waiting time is the strongest predictor of no-shows when considering all variables. Appointments scheduled and kept for the same day almost always result in attendance, with under 5% no-shows. No-shows increase sharply as wait times grow: ~24% for 1–7 day waits, ~32% for 8–30 day waits, and over 33% for delays longer than a month. Most appointments cluster at shorter wait periods (primarily within two weeks), but there’s a long tail of extended waits (&gt;30 days) where no-shows peak - though correlation does not confirm causation.</p>
+<p>Waiting time has the strongest observed association with no-shows among the variables examined. Appointments scheduled and kept for the same day have a 4.65% no-show rate. The rate rises to 24.15% for 1–7 day waits, 31.72% for 8–30 day waits, and 33.00% for delays longer than a month. Most appointments cluster at shorter wait periods (primarily within two weeks), but there’s a long tail of extended waits (&gt;30 days) where no-shows peak. This is an association; the analysis does not confirm causation.</p>
 </div>
 </div>
 </div>
@@ -9291,8 +9292,8 @@ Same Day      0.0
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Observations - RQ3:</strong></p>
-<p>At first glance, patients who got an SMS missed appointments more often (28%) than those who didn’t (17%). This looks confusing at first - but the reason is simpler: texts were sent much more to people with long waits. For example, same-day slots rarely received reminders, but 31+ day waits had over half getting them.</p>
-<p>Even when comparing only longer wait times, SMS users still missed appointments slightly more - usually by small margins (2–4%). This shows that texting alone can’t fix the main problem: longer waits make no-shows more likely regardless of reminders. Long delays drive absences even with reminders; the texts were mostly going to the patients who were already most at risk anyway. To reduce misses effectively, solutions must tackle long wait times directly - like cutting down scheduling time, adding follow-up calls, or automating rescheduling.</p>
+<p>At first glance, patients who received an SMS have a higher overall no-show rate (27.57%) than those who did not (16.70%). This is a Simpson’s paradox: reminders were sent mostly to patients with long waits. SMS coverage was 0.0% for same-day appointments, 35.9% for 1–7 day waits, 59.6% for 8–30 day waits, and 61.8% for 31+ day waits.</p>
+<p>Within every wait band that received SMS, the SMS group has the lower no-show rate: 23.76% vs. 24.36% for 1–7 days (0.6 points), 29.13% vs. 35.55% for 8–30 days (6.4 points), and 30.20% vs. 37.53% for 31+ days (7.3 points). The same-day comparison is unavailable because no same-day appointments received SMS. These are associations, not causal effects: SMS was not randomly assigned, and longer waits remain associated with higher no-show rates regardless of reminder status.</p>
 </div>
 </div>
 </div>
@@ -9306,9 +9307,9 @@ Same Day      0.0
 <p><a id="conclusions"></a></p>
 <h2 id="Conclusions">Conclusions<a class="anchor-link" href="#Conclusions">¶</a></h2><h3 id="Summary-of-Findings">Summary of Findings<a class="anchor-link" href="#Summary-of-Findings">¶</a></h3><p>This study analyzed over 110,000 appointments in one Brazilian city across two years. Key findings:</p>
 <ul>
-<li><strong>Demographics &amp; Health</strong>: Young adults (18-39) missed visits most often (~23%). Welfare recipients (e.g., Bolsa Família) had slightly higher rates (~24%), likely due to logistical challenges or rigid work schedules. Chronic conditions like hypertension and diabetes saw lower absences (~17–18%); patients prioritized these appointments more.</li>
-<li><strong>Wait Times</strong>: Longer waits strongly drove no-shows - same-day slots (&lt;5%) vs. &gt;30+ days. Reducing wait times could significantly improve attendance.</li>
-<li><strong>SMS Reminders</strong>: Texts initially correlated with higher absences (28% vs. 17%). However, they were sent more to patients needing extended waits. Within the same wait periods, texts made a small difference (2–4%), but not enough to overcome the risk of long delays. SMS alone cannot resolve long wait issues; strategies like shortening schedules, combining reminders with calls, or automated rescheduling are needed.</li>
+<li><strong>Demographics &amp; Health</strong>: The 18–39 age group has the highest no-show rate (23.26%), followed by 0–17 at 21.90%, which is above the overall 20.19%. Adults aged 60+ have the lowest rate (15.31%). Scholarship is associated with a higher rate (23.74% vs. 19.80%), while hypertension (17.30% vs. 20.90%) and diabetes (18.00% vs. 20.36%) are associated with lower rates. Alcoholism shows no meaningful difference (20.15% vs. 20.19%). Explanations such as logistical challenges or competing priorities are hypotheses; the data do not test them.</li>
+<li><strong>Wait Times</strong>: Longer waits are associated with much higher no-show rates (4.65% for same-day appointments vs. 33.00% for 31+ days). This is an observational association, not evidence that reducing wait times would cause attendance to improve.</li>
+<li><strong>SMS Reminders</strong>: SMS recipients have a higher overall no-show rate (27.57% vs. 16.70%), but this is a Simpson’s paradox explained by reminder allocation: coverage rises from 0.0% for same-day appointments to 61.8% for 31+ day waits. Within every wait band that received SMS, the SMS group has the lower rate—by 0.6 points for 1–7 days, 6.4 points for 8–30 days, and 7.3 points for 31+ days. This is an association; SMS was not randomly assigned, so it does not establish that reminders cause the difference.</li>
 </ul>
 <h3 id="Limitations">Limitations<a class="anchor-link" href="#Limitations">¶</a></h3><ol>
 <li><strong>Observational design</strong>: Identifies associations but not causality (e.g., longer waits <em>may</em> cause no-shows, but this requires a controlled trial).</li>
@@ -9328,7 +9329,7 @@ Same Day      0.0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [56]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [57]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Convert this notebook to HTML for submission</span>
@@ -9347,7 +9348,7 @@ Same Day      0.0
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
 <pre>[NbConvertApp] Converting notebook Investigate_a_Dataset.ipynb to html
 [NbConvertApp] WARNING | Alternative text is missing on 8 image(s).
-[NbConvertApp] Writing 699959 bytes to Investigate_a_Dataset.html
+[NbConvertApp] Writing 700022 bytes to Investigate_a_Dataset.html
 </pre>
 </div>
 </div>

@@ -1,5 +1,10 @@
 # Project: Investigate a Dataset
 
+```md
+# Author: Eduardo C Nicacio
+# Date: Dec. 12th, 2026
+```
+
 Choose one of Udacity's curated datasets and investigate it using NumPy and pandas. Go through the entire data analysis process, starting by posing a question and finishing by sharing your findings.
 
 ## Evaluation
